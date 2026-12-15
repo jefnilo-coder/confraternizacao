@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confraternização de Final de Ano – ICM Aragoiânia</title>
+<style>
+  :root{
+    --vinho:#8c1d2c;--vinho2:#a8283a;--vinho-claro:#f6dde1;
+    --rosa:#fcf0f2;--borda:#eed5da;--texto:#2c3445;--suave:#6e7385;
+    --verde:#1f7a46;--serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--rosa);color:var(--texto)}
+  header{background:#fff;border-bottom:2px solid var(--vinho);position:sticky;top:0;z-index:5}
+  .topo{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+  .voltar{width:40px;height:40px;border-radius:50%;border:2px solid var(--vinho);background:#fff;color:var(--vinho);display:grid;place-items:center;cursor:pointer;flex:none}
+  .voltar svg{width:20px;height:20px}
+  .marca{line-height:1.05;color:var(--vinho);text-decoration:none}
+  .marca b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem;letter-spacing:.5px}
+  .marca span{font-family:var(--serif);font-size:.78rem;letter-spacing:2px;text-transform:uppercase}
+  .topo .titulo-pag{margin-left:auto;font-weight:700;font-size:.85rem;color:var(--texto);text-transform:uppercase;letter-spacing:.5px;text-align:right}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 70px}
+  .estreito{max-width:620px;margin:0 auto}
+  .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(140,29,44,.08);padding:16px 18px;margin-bottom:16px}
+  .hero{background:linear-gradient(135deg,#6d1622,#a8283a 60%,#c9634a);color:#fff;border-radius:16px;padding:34px 30px;margin-bottom:24px;box-shadow:0 4px 18px rgba(109,22,34,.25)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 8px}
+  .hero p{margin:0;opacity:.92}
+  .demo{background:#fff7dc;border:1px solid #efd88f;border-radius:10px;padding:10px 12px;font-size:.85rem;margin-bottom:16px}
+  h2{font-size:1.05rem;color:var(--vinho);margin:0 0 12px}
+  .secao{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
+  .secao h2{margin:0;font-family:var(--serif);font-weight:400;font-size:1.4rem}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .lista-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(140,29,44,.08);cursor:pointer;text-align:left;border:0;padding:0;font-family:inherit;color:inherit;transition:transform .12s, box-shadow .12s}
+  .lista-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(140,29,44,.16)}
+  .lista-card .faixa{background:linear-gradient(135deg,#6d1622,#a8283a);color:#fff;padding:16px 16px 14px}
+  .lista-card .faixa b{display:block;font-size:1.05rem}
+  .lista-card .faixa span{font-size:.82rem;opacity:.9}
+  .lista-card .corpo{padding:12px 16px;display:flex;justify-content:space-between;font-size:.88rem;color:var(--suave)}
+  .lista-card .corpo strong{color:var(--vinho)}
+  .rotulo{font-size:.72rem;color:var(--suave);margin-top:10px}
+  .rotulo:first-child{margin-top:0}
+  .valor{font-size:1.05rem;color:var(--texto)}
+  .forte{font-weight:700;color:var(--vinho)}
+  .acoes{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin:18px 0 22px}
+  .acao{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--vinho);font-weight:700;font-size:.82rem;font-family:inherit}
+  .acao .ic{width:46px;height:46px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center}
+  .acao:hover .ic{background:var(--vinho2)}
+  .acao.perigo .ic{background:#fff;border:2px solid var(--vinho);color:var(--vinho)}
+  .acao svg{width:20px;height:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:var(--rosa);border-radius:10px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:1.6rem;color:var(--vinho);font-variant-numeric:tabular-nums}
+  .stat span{font-size:.75rem;color:var(--suave)}
+  .pratos{margin:12px 0 0;padding:0;list-style:none;font-size:.88rem}
+  .pratos li{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--borda)}
+  .pratos li.cab{border:0;color:var(--suave);font-size:.75rem}
+  .pratos li span:last-child{font-weight:700;color:var(--vinho);font-variant-numeric:tabular-nums}
+  label{display:block;font-size:.8rem;color:var(--suave);margin:10px 0 4px}
+  input[type=text],input[type=tel],input[type=search],input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;color:var(--texto)}
+  input:focus{outline:2px solid var(--vinho2);outline-offset:0;border-color:transparent}
+  .linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.95rem;color:var(--texto);cursor:pointer}
+  .check input{width:18px;height:18px;accent-color:var(--vinho)}
+  .btn{background:var(--vinho);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--vinho2)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.largo{width:100%;margin-top:14px}
+  .btn.claro{background:#fff;color:var(--vinho);border:2px solid var(--vinho)}
+  .msg{font-size:.85rem;margin-top:8px;min-height:1.2em}
+  .msg.ok{color:var(--verde)} .msg.erro{color:var(--vinho)}
+  .item{display:flex;align-items:center;gap:12px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--vinho-claro);color:var(--vinho);display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}
+  .info{flex:1;min-width:0}
+  .nome{font-weight:700;color:var(--texto)}
+  .tag{display:inline-block;font-size:.68rem;font-weight:700;background:#e5f3ea;color:var(--verde);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+  .sub{font-size:.85rem;color:var(--suave);margin-top:2px;overflow-wrap:anywhere}
+  .del{background:none;border:1px solid var(--vinho);color:var(--vinho);border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:700;cursor:pointer}
+  .vazio{text-align:center;color:var(--suave);padding:22px}
+  .rodape{text-align:center;font-size:.78rem;color:var(--suave);margin-top:24px}
+  .rodape button{background:none;border:0;color:var(--vinho);text-decoration:underline;cursor:pointer;font-size:.78rem}
+  [hidden]{display:none!important}
+  #relatorio{display:none}
+  @media (max-width:560px){.topo .titulo-pag{display:none}.linha2{grid-template-columns:1fr}.hero{padding:26px 20px}}
+  @media print{
+    body{background:#fff}
+    header,main{display:none!important}
+    #relatorio{display:block;font-size:11pt;color:#000}
+    #relatorio h1{font-size:15pt;margin:0 0 4px}
+    #relatorio table{width:100%;border-collapse:collapse;margin-top:10px}
+    #relatorio th,#relatorio td{border:1px solid #999;padding:4px 6px;text-align:left}
+    #relatorio th{background:#eee}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <button class="voltar" id="btnVoltar" title="Voltar para as listas" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <a class="marca" href="#"><b>ICM Aragoiânia</b><span>Igreja Cristã Maranata</span></a>
+    <div class="titulo-pag">Listas de Contribuição</div>
+  </div>
+</header>
+
+<main>
+  <div id="avisoDemo" class="demo estreito" hidden>
+    <b>Modo demonstração:</b> os dados ficam só neste navegador. Para ficar online e compartilhado, siga o arquivo LEIA-ME.
+  </div>
+
+  <!-- ============ TELA INICIAL: TODAS AS LISTAS ============ -->
+  <section id="telaInicio" hidden>
+    <div class="hero">
+      <h1>Confraternização de Final de Ano</h1>
+      <p>Escolha uma lista para registrar sua participação e a oferta que vai levar.</p>
+    </div>
+
+    <div class="secao">
+      <h2>Listas</h2>
+      <button class="btn" id="btnNovaLista">+ Criar nova lista</button>
+    </div>
+
+    <form class="card estreito" id="formLista" autocomplete="off" hidden>
+      <h2>Nova lista</h2>
+      <label for="lTitulo">Título *</label>
+      <input type="text" id="lTitulo" maxlength="80" required value="Confraternização de Final de Ano">
+      <div class="linha2">
+        <div><label for="lIgreja">Igreja</label><input type="text" id="lIgreja" maxlength="60" value="ICM - ARAGOIÂNIA"></div>
+        <div><label for="lData">Data do evento</label><input type="date" id="lData" value="2026-12-31"></div>
+      </div>
+      <label for="lObs">Observação (opcional)</label>
+      <input type="text" id="lObs" maxlength="140" placeholder="Ex.: Salão da igreja, 20h">
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" id="btnCriar" type="submit">Criar lista</button>
+        <button class="btn claro" type="button" id="btnCancelar">Cancelar</button>
+      </div>
+      <div class="msg" id="msgLista"></div>
+    </form>
+
+    <div class="grade" id="grade"><div class="card vazio">Carregando…</div></div>
+  </section>
+
+  <!-- ============ TELA DE UMA LISTA ============ -->
+  <section id="telaLista" class="estreito" hidden>
+    <div class="card">
+      <div class="rotulo">Igreja</div>
+      <div class="valor" id="vIgreja">—</div>
+      <div class="rotulo">Motivo</div>
+      <div class="valor forte" id="vTitulo">—</div>
+      <div class="rotulo">Data</div>
+      <div class="valor" id="vData">—</div>
+      <div id="blocoObs"><div class="rotulo">Observação</div><div class="valor" id="vObs"></div></div>
+      <div class="rotulo">Último registro</div>
+      <div class="valor" id="vAtualizado">—</div>
+    </div>
+
+    <div class="acoes">
+      <button class="acao" id="btnLink"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>Copiar link</button>
+      <button class="acao" id="btnPdf"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 14h8M8 18h5"/></svg></span>Baixar PDF</button>
+      <button class="acao" id="btnCsv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>Exportar Excel</button>
+      <button class="acao perigo" id="btnExcluirLista" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>Excluir lista</button>
+    </div>
+
+    <div class="card">
+      <h2>Totalizador</h2>
+      <div class="stats">
+        <div class="stat"><b id="tTotal">0</b><span>Inscritos</span></div>
+        <div class="stat"><b id="tMembros">0</b><span>Membros</span></div>
+        <div class="stat"><b id="tVisit">0</b><span>Visitantes</span></div>
+      </div>
+      <ul class="pratos" id="listaPratos"></ul>
+    </div>
+
+    <form class="card" id="form" autocomplete="off">
+      <h2>Registrar participação</h2>
+      <label for="nome">Nome *</label>
+      <input type="text" id="nome" maxlength="80" required>
+      <label class="check"><input type="checkbox" id="visitante"> É visitante</label>
+      <label for="telefone">Telefone (opcional)</label>
+      <input type="tel" id="telefone" maxlength="20" placeholder="(62) 99999-9999">
+      <label for="prato">Oferta – prato *</label>
+      <input type="text" id="prato" maxlength="80" required placeholder="Ex.: farofa, salpicão, refrigerante 2 L">
+      <button class="btn largo" id="btnSalvar" type="submit">Registrar</button>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <input type="search" id="busca" placeholder="Buscar por nome ou prato…" style="margin-bottom:14px">
+    <div id="lista"></div>
+  </section>
+
+  <div class="rodape">
+    Telefones aparecem completos só para o organizador.<br>
+    <button id="btnAdmin">Área do organizador</button>
+  </div>
+</main>
+
+<div id="relatorio"></div>
+
+<script>
+/* ====== CONFIGURAÇÃO ======
+   Cole aqui a URL do App da Web do Google Apps Script (veja LEIA-ME.md).
+   Deixando vazio, a página funciona em modo demonstração (dados só no navegador). */
+const API_URL = "https://script.google.com/macros/s/AKfycbyxH2vkDrfVPEKrwEiKkywhkaDlkXwvuMqZE-hrgsMcba0ftg2cmmpDzjvJhZA7vO4U/exec";
+/* ========================== */
+
+const DEMO = !API_URL;
+let chave = sessionStorage.getItem("chaveAdmin") || "";
+let admin = false;
+let listas = [];
+let listaAtual = null;
+let itens = [];
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mascara = t => { const d=String(t||"").replace(/\D/g,""); return d ? "•••• "+d.slice(-4) : ""; };
+const dataHora = iso => iso ? new Date(iso).toLocaleString("pt-BR") : "";
+const dataBR = s => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m ? `${m[3]}/${m[2]}/${m[1]}` : (s||""); };
+const idAtual = () => decodeURIComponent(location.hash.slice(1));
+
+/* ---------- modo demonstração (imita o servidor) ---------- */
+function demoApi(p){
+  const db = JSON.parse(localStorage.getItem("demoListas") || '{"listas":[],"itens":[]}');
+  const isAdmin = p.key === "demo";
+  const novoId = () => Math.random().toString(36).slice(2,8) + Date.now().toString(36);
+  const salvar = x => { localStorage.setItem("demoListas", JSON.stringify(db)); return {ok:true, admin:isAdmin, ...x}; };
+  const erro = e => ({ok:false, erro:e});
+  const resumo = () => db.listas.map(l => ({...l, total: db.itens.filter(i=>i.listaId===l.id).length}));
+  const itensDe = id => db.itens.filter(i=>i.listaId===id).map(i=>({...i, telefone: isAdmin ? i.telefone : mascara(i.telefone)}));
+  const achar = id => resumo().find(l=>l.id===id);
+  switch(p.action){
+    case "listas": return salvar({listas:resumo()});
+    case "criarLista": {
+      if(!p.titulo) return erro("Informe o título.");
+      const l = {id:novoId(), titulo:p.titulo, igreja:p.igreja||"", data:p.data||"", obs:p.obs||"", criada:new Date().toISOString()};
+      db.listas.push(l); return salvar({lista:{...l,total:0}});
+    }
+    case "excluirLista":
+      if(!isAdmin) return erro("Senha do organizador inválida.");
+      db.listas = db.listas.filter(l=>l.id!==p.listaId); db.itens = db.itens.filter(i=>i.listaId!==p.listaId);
+      return salvar({listas:resumo()});
+    case "lista": { const l=achar(p.listaId); return l ? salvar({lista:l, itens:itensDe(l.id)}) : erro("Lista não encontrada."); }
+    case "add": {
+      if(!achar(p.listaId)) return erro("Lista não encontrada.");
+      if(!p.nome || !p.prato) return erro("Preencha o nome e o prato.");
+      db.itens.push({id:novoId(), listaId:p.listaId, data:new Date().toISOString(), nome:p.nome, visitante:!!p.visitante, telefone:p.telefone||"", prato:p.prato});
+      return salvar({lista:achar(p.listaId), itens:itensDe(p.listaId)});
+    }
+    case "delete":
+      if(!isAdmin) return erro("Senha do organizador inválida.");
+      db.itens = db.itens.filter(i=>i.id!==p.id);
+      return salvar({lista:achar(p.listaId), itens:itensDe(p.listaId)});
+  }
+  return erro("Ação inválida.");
+}
+
+async function api(payload){
+  payload.key = chave;
+  let j;
+  if(DEMO) j = demoApi(payload);
+  else {
+    const r = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    j = await r.json();
+  }
+  if(!j.ok) throw new Error(j.erro || "Não foi possível falar com o servidor.");
+  admin = !!j.admin;
+  $("btnAdmin").textContent = admin ? "Sair da área do organizador" : "Área do organizador";
+  return j;
+}
+
+/* ---------- navegação ---------- */
+async function rota(){
+  const id = idAtual();
+  $("telaInicio").hidden = !!id;
+  $("telaLista").hidden = !id;
+  $("btnVoltar").hidden = !id;
+  window.scrollTo(0,0);
+  if(id){ listaAtual = null; itens = []; $("lista").innerHTML = '<div class="card vazio">Carregando…</div>'; await carregarLista(); }
+  else { document.title = "Confraternização de Final de Ano – ICM Aragoiânia"; await carregarListas(); }
+}
+window.addEventListener("hashchange", rota);
+$("btnVoltar").addEventListener("click", ()=>{ location.hash = ""; });
+
+/* ---------- tela inicial ---------- */
+async function carregarListas(){
+  try{ listas = (await api({action:"listas"})).listas; renderListas(); }
+  catch(err){ $("grade").innerHTML = `<div class="card vazio">${esc(err.message)}</div>`; }
+}
+function renderListas(){
+  const ord = [...listas].sort((a,b)=>(b.data||"").localeCompare(a.data||"") || (b.criada||"").localeCompare(a.criada||""));
+  $("grade").innerHTML = ord.length ? ord.map(l=>`
+    <button class="lista-card" data-id="${esc(l.id)}">
+      <div class="faixa"><b>${esc(l.titulo)}</b><span>${esc(l.igreja)}${l.igreja&&l.data?" · ":""}${esc(dataBR(l.data))}</span></div>
+      <div class="corpo"><span><strong>${l.total}</strong> inscrito${l.total===1?"":"s"}</span><span>Abrir ›</span></div>
+    </button>`).join("")
+    : `<div class="card vazio" style="grid-column:1/-1">Nenhuma lista criada ainda. Clique em <b>Criar nova lista</b>.</div>`;
+}
+$("grade").addEventListener("click", e=>{ const c=e.target.closest(".lista-card"); if(c) location.hash = c.dataset.id; });
+$("btnNovaLista").addEventListener("click", ()=>{ $("formLista").hidden = false; $("lTitulo").focus(); });
+$("btnCancelar").addEventListener("click", ()=>{ $("formLista").hidden = true; });
+$("formLista").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const titulo = $("lTitulo").value.trim();
+  if(!titulo) return;
+  $("btnCriar").disabled = true; $("msgLista").className="msg"; $("msgLista").textContent = "Criando…";
+  try{
+    const j = await api({action:"criarLista", titulo, igreja:$("lIgreja").value.trim(), data:$("lData").value, obs:$("lObs").value.trim()});
+    $("formLista").hidden = true; $("msgLista").textContent = ""; $("lObs").value = "";
+    location.hash = j.lista.id;
+  }catch(err){ $("msgLista").className="msg erro"; $("msgLista").textContent = err.message; }
+  finally{ $("btnCriar").disabled = false; }
+});
+
+/* ---------- tela da lista ---------- */
+async function carregarLista(){
+  const id = idAtual(); if(!id) return;
+  try{
+    const j = await api({action:"lista", listaId:id});
+    if(idAtual() !== id) return;
+    listaAtual = j.lista; itens = j.itens; renderLista();
+  }catch(err){ $("lista").innerHTML = `<div class="card vazio">${esc(err.message)} <br><br><a href="#">Voltar para as listas</a></div>`; }
+}
+
+function resumoPratos(){
+  const g = {};
+  itens.forEach(i=>{ const k=i.prato.trim().toLowerCase(); if(!k) return; g[k] = g[k] || {nome:i.prato.trim(), qtd:0}; g[k].qtd++; });
+  return Object.values(g).sort((a,b)=>b.qtd-a.qtd || a.nome.localeCompare(b.nome));
+}
+
+function renderLista(){
+  const l = listaAtual;
+  document.title = `${l.titulo} – ICM Aragoiânia`;
+  $("vIgreja").textContent = l.igreja || "—";
+  $("vTitulo").textContent = l.titulo;
+  $("vData").textContent = dataBR(l.data) || "—";
+  $("vObs").textContent = l.obs || ""; $("blocoObs").hidden = !l.obs;
+  const ultimo = itens.reduce((m,i)=>i.data>m?i.data:m,"");
+  $("vAtualizado").textContent = ultimo ? dataHora(ultimo) : "Nenhum registro ainda";
+  $("btnExcluirLista").hidden = !admin;
+
+  const total = itens.length, visit = itens.filter(i=>i.visitante).length;
+  $("tTotal").textContent = total; $("tVisit").textContent = visit; $("tMembros").textContent = total - visit;
+  const pr = resumoPratos();
+  $("listaPratos").innerHTML = pr.length
+    ? `<li class="cab"><span>Prato</span><span style="color:var(--suave)">Qtd.</span></li>` + pr.map(p=>`<li><span>${esc(p.nome)}</span><span>${p.qtd}</span></li>`).join("")
+    : "";
+
+  const q = $("busca").value.trim().toLowerCase();
+  const vis = itens.map((it,idx)=>({it,n:idx+1})).filter(({it})=>!q || it.nome.toLowerCase().includes(q) || it.prato.toLowerCase().includes(q));
+  $("lista").innerHTML = vis.length ? vis.map(({it,n})=>`
+    <div class="card item">
+      <div class="num">${n}</div>
+      <div class="info">
+        <div class="nome">${esc(it.nome)}${it.visitante?'<span class="tag">Visitante</span>':""}</div>
+        <div class="sub">🍽️ ${esc(it.prato)}</div>
+        ${it.telefone?`<div class="sub">📞 ${esc(it.telefone)}</div>`:""}
+      </div>
+      ${admin?`<button class="del" data-id="${esc(it.id)}">Excluir</button>`:""}
+    </div>`).join("")
+    : `<div class="card vazio">${q?"Nada encontrado.":"Ninguém registrado ainda. Seja o primeiro!"}</div>`;
+}
+
+function msg(t,tipo){ const m=$("msg"); m.textContent=t; m.className="msg "+(tipo||""); }
+
+$("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const nome = $("nome").value.trim(), prato = $("prato").value.trim();
+  if(!nome || !prato){ msg("Preencha o nome e o prato.","erro"); return; }
+  $("btnSalvar").disabled = true; msg("Salvando…");
+  try{
+    const j = await api({action:"add", listaId:idAtual(), nome, prato, visitante:$("visitante").checked, telefone:$("telefone").value.trim()});
+    listaAtual = j.lista; itens = j.itens; renderLista();
+    $("form").reset(); msg("Registrado com sucesso! Obrigado.","ok");
+  }catch(err){ msg(err.message,"erro"); }
+  finally{ $("btnSalvar").disabled = false; }
+});
+
+$("lista").addEventListener("click", async e=>{
+  const b = e.target.closest(".del"); if(!b) return;
+  const it = itens.find(i=>i.id===b.dataset.id);
+  if(!confirm(`Excluir o registro de ${it?it.nome:"esta pessoa"}?`)) return;
+  try{ const j = await api({action:"delete", listaId:idAtual(), id:b.dataset.id}); listaAtual=j.lista; itens=j.itens; renderLista(); }
+  catch(err){ alert(err.message); }
+});
+
+$("btnExcluirLista").addEventListener("click", async ()=>{
+  if(!listaAtual) return;
+  if(!confirm(`Excluir a lista "${listaAtual.titulo}" e todos os ${itens.length} registros dela? Isso não pode ser desfeito.`)) return;
+  try{ await api({action:"excluirLista", listaId:listaAtual.id}); location.hash = ""; }
+  catch(err){ alert(err.message); }
+});
+
+$("busca").addEventListener("input", ()=>listaAtual && renderLista());
+
+$("btnLink").addEventListener("click", async ()=>{
+  const url = location.href;
+  try{ await navigator.clipboard.writeText(url); alert("Link desta lista copiado:\n"+url); }
+  catch{ prompt("Copie o link:", url); }
+});
+
+function linhas(){ return itens.map((i,n)=>[n+1, i.nome, i.visitante?"Sim":"Não", i.telefone||"", i.prato, dataHora(i.data)]); }
+const nomeArquivo = () => (listaAtual.titulo + " " + (listaAtual.data||"")).trim().toLowerCase()
+  .normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
+$("btnCsv").addEventListener("click", ()=>{
+  if(!listaAtual) return;
+  const cel = v=>{ let s=String(v); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+  const total = itens.length, visit = itens.filter(i=>i.visitante).length;
+  const rows = [[listaAtual.titulo],[listaAtual.igreja, dataBR(listaAtual.data)],[],
+    ["Nº","Nome","Visitante","Telefone","Prato","Data/Hora"], ...linhas(), [],
+    ["Total de inscritos",total],["Membros",total-visit],["Visitantes",visit],[],
+    ["Prato","Qtd."], ...resumoPratos().map(p=>[p.nome,p.qtd])];
+  const csv = "﻿" + rows.map(r=>r.map(cel).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download = (nomeArquivo() || "lista") + ".csv"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+$("btnPdf").addEventListener("click", ()=>{
+  if(!listaAtual) return;
+  const l = listaAtual, total = itens.length, visit = itens.filter(i=>i.visitante).length;
+  $("relatorio").innerHTML = `
+    <h1>${esc(l.titulo)}</h1>
+    <div>${esc(l.igreja)}${l.data?" · Data do evento: "+esc(dataBR(l.data)):""}${l.obs?" · "+esc(l.obs):""}</div>
+    <div>Relatório gerado em ${new Date().toLocaleString("pt-BR")}</div>
+    <div style="margin-top:6px"><b>Inscritos:</b> ${total} · <b>Membros:</b> ${total-visit} · <b>Visitantes:</b> ${visit}</div>
+    <table><thead><tr><th>Nº</th><th>Nome</th><th>Visitante</th><th>Telefone</th><th>Prato</th></tr></thead>
+    <tbody>${linhas().map(r=>`<tr>${r.slice(0,5).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <h3 style="margin-top:16px">Resumo por prato</h3>
+    <table><thead><tr><th>Prato</th><th>Qtd.</th></tr></thead>
+    <tbody>${resumoPratos().map(p=>`<tr><td>${esc(p.nome)}</td><td>${p.qtd}</td></tr>`).join("")}</tbody></table>`;
+  const t = document.title; document.title = nomeArquivo() || "lista";
+  window.print(); document.title = t;
+});
+
+/* ---------- organizador ---------- */
+$("btnAdmin").addEventListener("click", async ()=>{
+  if(admin){ chave = ""; sessionStorage.removeItem("chaveAdmin"); await rota(); return; }
+  const k = prompt(DEMO ? "Senha do organizador (no modo demonstração é: demo)" : "Senha do organizador:");
+  if(!k) return;
+  chave = k;
+  await rota();
+  if(admin) sessionStorage.setItem("chaveAdmin", k);
+  else { chave = ""; alert("Senha incorreta."); }
+});
+
+$("avisoDemo").hidden = !DEMO;
+rota();
+setInterval(()=>{ if(document.hidden) return; idAtual() ? carregarLista() : carregarListas(); }, 30000);
+</script>
+</body>
+</html>
